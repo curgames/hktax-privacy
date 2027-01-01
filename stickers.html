@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="description" content="港式輸入法嘅新貼圖。New stickers for the 港式輸入法 Cantonese keyboard.">
+<title>港式輸入法 新貼圖 New stickers</title>
+<style>
+:root{--ink:#223459;--paper:#f4ede1;--card:#fffaf1;--line:#d9cbb4;--red:#b3202a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,"Noto Sans HK","PingFang HK",sans-serif;padding-bottom:9rem}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1rem}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 .3rem}
+h2{font-size:1.2rem;margin:0}
+p{margin:.3rem 0}
+.en{opacity:.8;font-size:.92em}
+.head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:1.6rem 0 .7rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.4rem,1fr));gap:.6rem}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:14px}
+.s{position:relative;background:var(--card);border:2px solid var(--line);padding:.3rem;opacity:.55}
+.s[aria-pressed=true]{border-color:var(--ink);opacity:1}
+.s canvas{display:block;width:100%;height:auto}
+.s i{position:absolute;top:.35rem;right:.35rem;width:1.5rem;height:1.5rem;border-radius:50%;border:2px solid var(--line);background:var(--card);font:bold .9rem/1.25rem system-ui;text-align:center}
+.s[aria-pressed=true] i{background:var(--ink);border-color:var(--ink);color:#fff}
+.s[aria-pressed=true] i:before{content:"✓"}
+.all{background:none;border:0;padding:.7rem .2rem;text-decoration:underline;white-space:nowrap}
+button:focus-visible,a:focus-visible{outline:3px solid #2c6fd1;outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom))}
+.bar>*{max-width:44rem;margin:0 auto;display:block}
+#add{width:100%;min-height:3.4rem;background:var(--ink);color:#fff;border:0;font-weight:bold}
+#add:disabled{opacity:.45;cursor:default}
+#say{margin:0 auto .6rem;font-size:.95em}#say:empty{display:none}
+a{color:inherit}
+footer{margin-top:2rem;font-size:.9em}
+</style></head><body>
+<main>
+<h1>港式輸入法 新貼圖</h1>
+<p>揀好貼圖，撳下面個掣，就會加落你個鍵盤。</p>
+<p class="en" lang="en">Pick your stickers, then tap the button below to add them to your keyboard.</p>
+<div id="packs"></div>
+<footer>
+<p>貼圖係 Pro 功能，要 Android 版 1.64 或以上。鍵盤本身唔會上網，貼圖係跟住條連結一齊交俾個 app。</p>
+<p class="en" lang="en">Stickers are part of Pro and need version 1.64 or later on Android. The keyboard itself never goes online: the link hands the stickers to the app.</p>
+<p><a href="hingjyut.html">私隱政策 Privacy</a> · by Slazy Creative</p>
+</footer>
+</main>
+<div class="bar"><p id="say" role="status"></p><button id="add" type="button"></button></div>
+<script>
+"use strict";
+var PAL=["1a1c2c","ffffff","e43b44","f77622","ffd24a","3e8948","8fd35f","2c6fd1","7fd0ff","8b4fc4","ff8fb3","7a4426","d9a066","fbe8c8","9aa3b2","223459"],
+    INK=["#e43b44","#223459","#7a4426","#c2560f","#b3202a","#8b4fc4","#c2560f","#2c6fd1"],
+    PACKS=[{"zh": "新年", "en": "Lunar New Year 2027", "art": [["羊年大吉", ".....000000......00.01111110.00.0cc0111111110cc00cbc11111111cbc00cb01dddddd10bc00cccddddddddccc0.0aad0dddd0daa0...0dd1dddd1dd0....0daddaaddad0....0dddd00dddd0.....0dddddddd0.....022222222220...01122224422110..01111114411110...011111111110.....0000000000..."], ["利是逗來", "......0000000........022222220.......024444420....000022444220...02222222022220..02444442202220..02244422202220..02224222202420..02222222204440..02244442202420..02242242202220..02244442202220..02222222202220..0222222220000...0222222220.......00000000......"], ["大吉大利", "......0..00..........0500660.........0556660........00056000.......0333333330.....033433333330...03344333333330..03433333333330..03333333333330..03333333333330..03333333333330...033333333330.....0333333330.......00333300..........0000......................"], ["步步高陞", ".....................................000000........00dddddd00.....0dddddddddd0...0dcdddbdddddd0..0ddddddddcddd0..0cddddddddddc0..0ccddddddddcc0..03cccddddccc30..033cccccccc330..0e33cccccc33e0..01ee333333ee10...011eeeeee110.....0011111100........000000....."], ["炮仗一聲響", "......040..........0000b0000......02220b02220.....02420b02420.....02220b02220......0bbbbbb00......02220b02220.....02420b02420.....02220b02220......0bbbbbb00......02220b02220.....02420b02420.....02220b02220......0000b0000........0404040........040434040...."], ["桃花運到", ".....00..00.........0aa00aa0.......0aaaaaaaa0.....00aa1aa1aa00...0aa0aa44aa0aa0.0aaaa1a44a1aaaa00aaaaa4224aaaaa0.0aaa442244aaa0...00aa4444aa00....0aaaa44aaaa0....0aa1aaaa1aa0....0aaaa00aaaa00....0aa0b00aa0660....000bb006660........0bbbb00..........0000...."], ["龍馬精神", "......0440..........00422400.......0222222220.....024422224420...02111222211120..02110122101120..04111222211140.044222444422244004222433334222400442224444222440.02222222222220..02111111111120..02aaaaaaaaaa20..04411111111440...044444444440.....0000000000..."], ["甜甜蜜蜜", ".......................00.............0440.........0004444000.....022222222220...02222244222220.022222444422222002222224422222200444444444444440022422422422422002242242242242200224224224224220.02222222222220...044444444440.....0000000000..................."], ["開枱未呀", "...0000000000.....011111111110....011111111110....011122221110....011121121110....011222222110....011212212110....011222222110....011112211110....011222222110....011112211110....011111111110....0eeeeeeeeee0....055555555550....055555555550.....0000000000..."], ["新年快樂", ".......0...........0..040..0......0a0.040.080......0a0040080......0.0a00080.0....08000010000a0...008801110aa00..044401141104440..00aa011108800...0a00001000080....0.08000a0.0......0800400a0......080.040.0a0......0..040..0...........0........................"], ["食到圓碌碌", "....0.....0........010...010........010...010......010...010.......0000000000.....03366aa33220...0336a5332aa660.03366aa3322663300cccccccccccccc00bcccccccccccbb0.0bcccccccccbb0..0bbccccccccbb0...0bbccccccbb0.....0bbbbbbbb0.......00000000...................."], ["財源滾滾", "......................................0000...........044440......00.04114440.00.0440041444400440044404444440444004444444444444400434444444444340.04433333333440...044444444440.....0333333330.....000000000000...0440.0440.0440..0430.0430.0430...00...00...00.."]]}];          // newest set first; each sticker is its words and 256 colour letters, as in the app
+var add=document.getElementById("add"),say=document.getElementById("say"),tiles=[],android=/Android/i.test(navigator.userAgent),timer;
+function el(n,c,t){var e=document.createElement(n);if(c)e.className=c;if(t)e.textContent=t;return e}
+function paint(c,s,i){                    // the same layout as the app's own stickers
+  var S=c.width=c.height=256,g=c.getContext("2d"),u=Math.round(S*.66/16),x0=(S-u*16)/2,y0=S*.02;
+  for(var k=0;k<256;k++)if(s[1][k]!="."){g.fillStyle="#"+PAL[parseInt(s[1][k],16)];g.fillRect(Math.round(x0+k%16*u),Math.round(y0+(k>>4)*u),u,u)}
+  var z=S*.24,f=" system-ui,'Noto Sans HK','PingFang HK',sans-serif";g.font="bold "+z+"px"+f;
+  var w=g.measureText(s[0]).width;if(w>S*.88)g.font="bold "+z*S*.88/w+"px"+f;
+  g.textAlign="center";g.textBaseline="middle";g.lineJoin="round";
+  g.strokeStyle="#1a1c2c";g.lineWidth=S*.085;g.strokeText(s[0],S/2,S*.84);g.strokeStyle="#fff";g.lineWidth=S*.05;g.strokeText(s[0],S/2,S*.84);
+  g.fillStyle=INK[i%8];g.fillText(s[0],S/2,S*.84);
+}
+function count(){
+  var n=tiles.filter(function(t){return t.on}).length;
+  add.disabled=!n;add.textContent=n?"加 "+n+" 個落鍵盤 Add "+n+" to keyboard":"揀返個貼圖先 Pick a sticker first";
+}
+function set(t,on){t.on=on;t.b.setAttribute("aria-pressed",on);count()}
+PACKS.forEach(function(p){
+  var h=el("div","head"),b=el("button","all","全部揀或唔揀 All or none"),t=el("h2","",p.zh+" "),g=el("div","grid"),mine=[];
+  t.appendChild(el("span","en",p.en));b.type="button";h.appendChild(t);h.appendChild(b);
+  p.art.forEach(function(s,i){
+    var k=el("button","s"),c=el("canvas"),o={b:k,s:s,on:true};k.type="button";k.setAttribute("aria-label",s[0]);paint(c,s,i);
+    k.appendChild(c);k.appendChild(el("i"));k.onclick=function(){set(o,!o.on)};g.appendChild(k);tiles.push(o);mine.push(o);set(o,true);
+  });
+  b.onclick=function(){var on=!mine.every(function(o){return o.on});mine.forEach(function(o){set(o,on)})};
+  var d=document.getElementById("packs");d.appendChild(h);d.appendChild(g);
+});
+function link(){                          // the app takes at most 24 at a time
+  var t=tiles.filter(function(t){return t.on}).slice(0,24).map(function(t){return t.s.join("\t")}).join("\n"),b="";
+  new TextEncoder().encode(t).forEach(function(x){b+=String.fromCharCode(x)});
+  return "hingjyut://stickers#"+btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+add.onclick=function(){
+  if(!android){say.textContent="請用你部 Android 手機開呢版。Please open this page on your Android phone.";return}
+  say.textContent="";clearTimeout(timer);location.href=link();
+  timer=setTimeout(function(){if(!document.hidden)say.textContent="冇反應？請先更新港式輸入法到 1.64 或以上。Nothing happened? Update the keyboard to 1.64 or later first."},2500);
+};
+document.addEventListener("visibilitychange",function(){if(document.hidden){clearTimeout(timer);say.textContent=""}});
+count();
+</script></body></html>
